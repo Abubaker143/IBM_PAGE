@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>IBP — International Business Powertalks | Personal Invite</title>
+  <meta
+    name="description"
+    content="Personal Invite to IBP - International Business Powertalks, hosted by Sowbarniga Jayakumar. An invite-only 30-20-10 podcast for Decision Makers & Founding Teams."
+  />
+  <meta name="theme-color" content="#05050b" />
+  <link rel="icon" type="image/jpeg" href="media/ibp-logo.jpg" />
+
+  <!-- Google Fonts: Luxury Editorial Serif + Crisp Modern Sans + Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ================= PRELOADER ================= -->
+  <div id="loader" class="loader" aria-live="polite">
+    <div class="loader-inner">
+      <div class="loader-emblem">
+        <img id="loader-logo" src="media/ibp-logo.jpg" alt="IBP Logo" />
+      </div>
+      <p class="loader-eyebrow">International Business Powertalks</p>
+      <h1 class="loader-title">Preparing Your <em>Personal Invite</em></h1>
+      <div class="loader-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="loader-bar" class="loader-bar-fill"></div>
+      </div>
+      <div class="loader-meta">
+        <span id="loader-status">Loading studio experience…</span>
+        <span id="loader-pct">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TOP NAVIGATION ================= -->
+  <header class="topbar" id="topbar">
+    <a href="#home" class="brand" data-nav="home" aria-label="IBP Home">
+      <img src="media/ibp-logo.jpg" alt="IBP" class="brand-logo" />
+      <div class="brand-text">
+        <span class="brand-short" id="brand-short">IBP</span>
+        <span class="brand-sub">Powertalks</span>
+      </div>
+    </a>
+
+    <nav class="nav-links" id="nav-links" aria-label="Sections"></nav>
+
+    <div class="topbar-actions">
+      <button
+        type="button"
+        id="autoplay-btn"
+        class="icon-pill"
+        aria-pressed="false"
+        title="Auto-play cinematic tour"
+      >
+        <span class="play-glyph" id="autoplay-icon" aria-hidden="true">▶</span>
+        <span class="pill-label" id="autoplay-label">Auto Tour</span>
+      </button>
+      <a
+        id="nav-cta"
+        class="gold-pill"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Reply "Yes"
+      </a>
+    </div>
+
+    <!-- Thin Scroll Progress Track -->
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div id="scroll-progress" class="scroll-progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- ================= FIXED FULL-SCREEN VIDEO STAGE ================= -->
+  <div class="stage" aria-hidden="true">
+    <div class="stage-ambient"></div>
+
+    <!-- Wrapper shifts horizontally with scroll keyframes & holds synced SVG frame -->
+    <div class="film-wrapper" id="film-wrapper">
+      <div id="film-stack" class="film-stack"></div>
+
+      <!-- Subtle bottom-right watermark softener blended into studio shadows -->
+      <div class="watermark-feather"></div>
+
+      <!-- Signature SVG rounded gold frame drawn around Sowbarniga while she waves -->
+      <svg
+        id="wave-frame-svg"
+        class="wave-frame-svg"
+        viewBox="0 0 1000 562"
+        preserveAspectRatio="xMidYMid meet"
+      >
+        <defs>
+          <linearGradient id="goldFrameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f7df9d" />
+            <stop offset="50%" stop-color="#d9a84c" />
+            <stop offset="100%" stop-color="#9e7bff" />
+          </linearGradient>
+          <filter id="goldGlow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        <!-- Desktop frame coordinates hugging Sowbarniga's waving silhouette -->
+        <rect
+          id="wave-rect"
+          class="wave-rect"
+          x="266"
+          y="40"
+          width="290"
+          height="502"
+          rx="26"
+          ry="26"
+          fill="none"
+          stroke="url(#goldFrameGrad)"
+          stroke-width="3"
+          filter="url(#goldGlow)"
+        />
+      </svg>
+    </div>
+
+    <!-- Vignette + Mobile Bottom Scrim so text never obscures the host's face -->
+    <div class="stage-vignette"></div>
+    <div class="stage-mobile-scrim"></div>
+  </div>
+
+  <!-- ================= OVERLAY UI SECTIONS ================= -->
+  <main class="overlay-layer" id="overlay-layer">
+    <!-- SECTION 0: INTRO / PERSONAL INVITE -->
+    <section class="panel panel-home" id="panel-home" data-section="home">
+      <div class="panel-home-inner">
+        <div class="invite-pills">
+          <span class="pill-gold" id="home-invite-pill"></span>
+          <span class="pill-live">
+            <span class="live-dot"></span>
+            <span id="home-launch-badge"></span>
+          </span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="hero-kicker">You're Invited to</span>
+          <span class="hero-main">International Business</span>
+          <span class="hero-accent"><em>Powertalks</em></span>
+        </h1>
+
+        <p class="hero-sub">
+          <strong id="home-tagline-1"></strong>
+          <span id="home-tagline-2"></span>
+        </p>
+
+        <p class="hero-desc">
+          Hosted by <strong>Sowbarniga Jayakumar</strong> — an invite-only <strong>30-20-10</strong>
+          podcast crafted for Decision Makers &amp; Founding Teams to educate their ICPs on real pain points.
+        </p>
+
+        <div class="hero-ctas">
+          <a id="home-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.87 9.87 0 0 0 4.76 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.78 14.12c-.24.67-1.39 1.29-1.92 1.37-.49.07-1.12.1-1.8-.11a16.4 16.4 0 0 1-1.63-.6c-2.88-1.24-4.76-4.14-4.9-4.33-.14-.19-1.17-1.56-1.17-2.97 0-1.42.74-2.11 1-2.4.27-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.5-.14.14-.29.3-.12.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.37Z"/>
+            </svg>
+            Reply "Yes" on WhatsApp
+          </a>
+          <button type="button" class="btn-ghost" data-nav="tiers">
+            View Guest Tiers ↓
+          </button>
+        </div>
+
+        <div class="hero-quick-chips">
+          <span>30-20-10 Format</span>
+          <span>Pro-Bono (Free)</span>
+          <span>Sponsored £25 / ₹2,951</span>
+          <span>5-Platform Release</span>
+        </div>
+      </div>
+
+      <div class="scroll-hint" id="scroll-hint" aria-hidden="true">
+        <span class="scroll-line"></span>
+        <span>Scroll to walk through</span>
+      </div>
+    </section>
+
+    <!-- SECTION 1: THE HOST -->
+    <section class="panel panel-right" id="panel-host" data-section="host">
+      <div class="glass-card card-host">
+        <span class="eyebrow" id="host-eyebrow"></span>
+        <div class="host-header">
+          <img src="media/host-portrait.jpg" alt="Sowbarniga Jayakumar" class="host-avatar" />
+          <div>
+            <h2 class="card-title" id="host-name"></h2>
+            <p class="host-role" id="host-role"></p>
+          </div>
+        </div>
+        <p class="card-body" id="host-intro"></p>
+
+        <div class="ventures-list" id="host-ventures"></div>
+        <div class="stats-row" id="host-stats"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 30-20-10 INTERVIEW MODEL -->
+    <section class="panel panel-right" id="panel-model" data-section="model">
+      <div class="model-wrap">
+        <div class="model-head">
+          <span class="eyebrow" id="model-eyebrow"></span>
+          <h2 class="section-heading">
+            <span id="model-title"></span> <em class="gold-italic" id="model-title-accent"></em>
+          </h2>
+          <p class="model-sub" id="model-subtitle"></p>
+          <div class="ratio-bar" id="ratio-bar" aria-label="30-20-10 interview breakdown"></div>
+        </div>
+
+        <div class="model-cards" id="model-cards"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: TIERS (PRO-BONO vs SPONSORED) -->
+    <section class="panel panel-right panel-tiers" id="panel-tiers" data-section="tiers">
+      <div class="tiers-wrap">
+        <div class="tiers-head">
+          <span class="eyebrow" id="tiers-eyebrow"></span>
+          <h2 class="section-heading">
+            <span id="tiers-title"></span> <em class="gold-italic" id="tiers-title-accent"></em>
+          </h2>
+          <p class="model-sub" id="tiers-subtitle"></p>
+        </div>
+
+        <div class="tiers-grid" id="tiers-grid"></div>
+
+        <div class="platform-strip" id="platform-strip"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: CONTACT / RESERVE SLOT (SYNCED WITH WAVE + SVG GOLD FRAME) -->
+    <section class="panel panel-right panel-contact" id="panel-contact" data-section="contact">
+      <div class="glass-card card-contact">
+        <div class="urgency-banner">
+          <span class="urgency-icon" aria-hidden="true">🎄</span>
+          <span id="contact-deadline"></span>
+        </div>
+
+        <span class="eyebrow">04 — Reserve Your Slot</span>
+        <h2 class="section-heading">
+          Interested? <em class="gold-italic">Reply "Yes"</em>
+        </h2>
+        <p class="card-body">
+          Lock in your January 2027 episode slot before the calendar closes. Message Sowbarniga directly on WhatsApp with <strong>"Yes"</strong> and your preferred tier.
+        </p>
+
+        <div class="wa-box">
+          <div>
+            <span class="wa-label">Direct WhatsApp</span>
+            <strong class="wa-number" id="contact-wa-number"></strong>
+          </div>
+          <button type="button" id="copy-wa-btn" class="copy-btn">
+            Copy
+          </button>
+        </div>
+
+        <div class="contact-actions">
+          <a id="contact-wa-primary" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary full">
+            Message "Yes" on WhatsApp →
+          </a>
+          <button type="button" id="open-poster-btn" class="btn-ghost full">
+            View Official IBP Poster
+          </button>
+        </div>
+
+        <p class="contact-footnote">Limited slots · Pro-Bono &amp; Sponsored (£25 / ₹2,951) options available</p>
+      </div>
+    </section>
+
+    <!-- SECTION 5: OUTRO / SIGN-OFF -->
+    <section class="panel panel-right panel-outro" id="panel-outro" data-section="outro">
+      <div class="glass-card card-outro">
+        <img src="media/ibp-logo.jpg" alt="IBP Logo" class="outro-logo" />
+        <p class="eyebrow">International Business Powertalks</p>
+        <h2 class="outro-title">Let's Record Your <em>Story.</em></h2>
+        <p class="outro-motto" id="outro-motto"></p>
+        <p class="outro-ventures">
+          Shiga Corp · Tholainoku Ventures · Nishwaa Yoga Foundation
+        </p>
+        <div class="outro-actions">
+          <a id="outro-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            WhatsApp: 9087337977
+          </a>
+          <button type="button" class="btn-ghost" data-nav="home">
+            Replay Tour ↑
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= SCROLL SPACER (DRIVES TIMELINE) ================= -->
+  <div id="scroll-track" class="scroll-track" aria-hidden="true"></div>
+
+  <!-- ================= SIDE CHAPTER INDICATOR ================= -->
+  <aside class="chapter-dots" id="chapter-dots" aria-label="Chapter progress"></aside>
+
+  <!-- ================= FLOATING WHATSAPP FAB (MOBILE & DESKTOP) ================= -->
+  <a
+    id="wa-fab"
+    class="wa-fab"
+    href="#"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Reply Yes on WhatsApp 9087337977"
+    title="Reply 'Yes' on WhatsApp"
+  >
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.87 9.87 0 0 0 4.76 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.78 14.12c-.24.67-1.39 1.29-1.92 1.37-.49.07-1.12.1-1.8-.11a16.4 16.4 0 0 1-1.63-.6c-2.88-1.24-4.76-4.14-4.9-4.33-.14-.19-1.17-1.56-1.17-2.97 0-1.42.74-2.11 1-2.4.27-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.5-.14.14-.29.3-.12.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.37Z"/>
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <!-- ================= OFFICIAL POSTER LIGHTBOX ================= -->
+  <div id="poster-modal" class="modal" hidden role="dialog" aria-modal="true" aria-label="Official IBP Poster">
+    <div class="modal-backdrop" id="poster-backdrop"></div>
+    <div class="modal-dialog">
+      <button type="button" id="close-poster-btn" class="modal-close" aria-label="Close poster">✕</button>
+      <img src="media/ibp-poster.jpg" alt="International Business Powertalks Official Poster" class="poster-img" />
+      <div class="modal-footer">
+        <a id="modal-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          Reply "Yes" · 9087337977
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
